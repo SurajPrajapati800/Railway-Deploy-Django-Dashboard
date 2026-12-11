@@ -1,0 +1,55 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf" content="{{ csrf_token }}">
+<title>Insurance Sales &amp; Payout Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+<header>
+  <h1>Insurance Sales &amp; Payout Dashboard<small id="sub">Upload your Excel / CSV to begin</small></h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="file" id="f" accept=".xlsx,.xls,.csv" hidden>
+    <label class="ck"><input type="checkbox" id="append"> Append to existing data</label>
+    <button class="btn" onclick="f.click()">⬆ Upload data</button>
+    <button class="btn g" id="sample">Sample data</button>
+    <button class="btn g" id="clear">Clear data</button>
+    <button class="btn g" id="rf">↻ Refresh</button>
+    <button class="btn g" id="th">◐ Theme</button>
+  </div>
+</header>
+<main>
+  <div class="hero" id="hero">
+    <h2 style="margin:0">Drop your data file here</h2>
+    <p>Accepts .xlsx, .xls or .csv with your columns: Unique ID, Date, Month, Vehicle Type, Vehicle Number, Agent Name, Client’s Name, Make, Mode of Payment, Gross / TP / OD / Net Premium, Insurance company, PO %, Total Payout, After TDS, Margin, CB Amount, Incentive. The file is saved in the Django database.</p>
+    <button class="btn" onclick="f.click()">Choose file</button>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="tl card"><b>Timeline</b>
+      <label>From <input type="date" id="d1"></label>
+      <label>To <input type="date" id="d2"></label>
+      <span class="seg" id="gr"><button data-g="d">Daily</button><button data-g="w">Weekly</button><button data-g="m" class="on">Monthly</button></span>
+      <button class="btn g" id="rs">Reset all filters</button><span class="note" id="cnt"></span>
+    </div>
+    <div class="bar" id="sl"></div>
+    <div class="kpis" id="kp"></div>
+    <div class="grid">
+      <div class="card c8"><h3>1 · Premium &amp; margin trend</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+      <div class="card c4"><h3>2 · Net premium by vehicle type</h3><div class="cv"><canvas id="c2"></canvas></div></div>
+      <div class="card c6"><h3>3 · Insurer: premium vs payout vs margin (top 10)</h3><div class="cv"><canvas id="c3"></canvas></div></div>
+      <div class="card c6"><h3>4 · Insurer profitability map (payout % vs margin %, bubble = premium)</h3><div class="cv"><canvas id="c4"></canvas></div></div>
+      <div class="card c6"><h3>5 · Agent leaderboard — margin (top 10)</h3><div class="cv"><canvas id="c5"></canvas></div></div>
+      <div class="card c6"><h3>Deep analysis · auto insights</h3><ul class="ins" id="ins"></ul></div>
+      <div class="card c12"><h3>Drill-down analysis <select id="dim" style="margin-left:8px"></select></h3>
+        <div class="tw"><table id="tb"></table></div>
+        <div class="note">Click a column header to sort. Click chart bars / slices to filter.</div></div>
+    </div>
+  </div>
+</main>
+<script src="{% static 'dashboard/app.js' %}"></script>
+</body>
+</html>
